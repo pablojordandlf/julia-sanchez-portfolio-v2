@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0A0F0C;
+  --foreground: #ECFDF5;
+  --emerald-400: #34D399;
+  --emerald-500: #10B981;
+  --emerald-600: #059669;
+  --emerald-900: #064E3B;
+}
+
+@layer base {
+  * {
+    @apply border-emerald-900/30;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-color: #0A0F0C;
+  }
+  
+  ::selection {
+    background-color: rgba(5, 150, 105, 0.3);
+    color: #ECFDF5;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #34D399 0%, #059669 50%, #10B981 100%);
+  }
+  
+  .bg-gradient-radial {
+    background: radial-gradient(ellipse at top, rgba(5, 150, 105, 0.15) 0%, transparent 50%);
+  }
+  
+  .border-gradient {
+    border-image: linear-gradient(135deg, rgba(52, 211, 153, 0.5), rgba(5, 150, 105, 0.2)) 1;
+  }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0F0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #064E3B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
